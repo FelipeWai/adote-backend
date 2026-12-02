@@ -31,3 +31,58 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Environment and Secrets ###
+.env
+.env.*
+*.local.env
+application-local.properties
+application-local.yml
+application-local.yaml
+application-secrets.properties
+application-secrets.yml
+application-secrets.yaml
+.aws/
+.ssh/
+credentials
+credentials.json
+secrets.json
+secrets.yml
+secrets.yaml
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa
+id_ed25519
+!.env.example
+!*.example.env
+
+### Local tooling ###
+/.codex/
+/graphify-out/
+
+### Backups and internal reports ###
+*.bak
+*.graphify-bak
+*.orig
+*~
+/VALIDATION_REPORT*.md
+
+### Private project documentation ###
+/docs/
+/AGENTS.md
+
+### Python ###
+__pycache__/
+*.pyc
+.venv/
+
+### Logs ###
+*.log
+
+### OS ###
+.DS_Store
+Thumbs.db

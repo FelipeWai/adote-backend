@@ -1,111 +1,39 @@
-<h1 align="center">
-  <a href="https://github.com/JoaoPedroOM">
-    <img src="https://i.ibb.co/PGtBT863/logo2.png" alt="AdotE" width="200">
-  </a>
-  <br>
-  AdotE
-</h1>
+# AdotE 2.0
 
-<h4 align="center">Conectando pets a lares cheios de amor.</h4>
+A AdotE aproxima organizações de proteção animal e pessoas interessadas em adotar. A plataforma reúne animais em um catálogo pesquisável e em páginas das organizações, além de apoiar o envio, a avaliação e a conclusão de pedidos de adoção.
 
-<p align="center">
-  <a href="https://github.com/JoaoPedroOM/AdotE-frontend">
-    <img src="https://img.shields.io/github/repo-size/JoaoPedroOM/AdotE-frontend">
-  </a>
-<a href="https://github.com/JoaoPedroOM/AdotE-frontend">
-  <img src="https://img.shields.io/github/commit-activity/t/JoaoPedroOM/AdotE-frontend">
-</a>
-  <a href="https://github.com/JoaoPedroOM/AdotE-frontend">
-    <img src="https://img.shields.io/github/created-at/JoaoPedroOM/AdotE-frontend">
-  </a>
-</p>
+Este repositório contém a reconstrução do backend. O objetivo é preservar funcionalidades e regras de negócio válidas enquanto melhoramos segurança, integridade de dados e manutenção. O [backend AdotE 1.0](https://github.com/AdotE-Org/backend) serve de referência funcional, e a compatibilidade com o frontend será verificada por funcionalidade.
 
-![https://i.ibb.co/V0csFfN6/Home-Adot-E-home.jpg](https://i.ibb.co/RpLLN5Xj/Home-Adot-E-otimizada.jpg)
+## Estado do backend
 
-## Sobre o projeto 💻
+O repositório contém o projeto Spring Boot inicial e a infraestrutura inicial de testes. O [roadmap](docs/ROADMAP.md) registra o progresso. A arquitetura adotada é um monólito modular em Spring Boot, organizado por domínio, com o fluxo típico Controller → Service → Repository. [Arquitetura](docs/ARCHITECTURE.md)
 
-O AdotE nasceu com um propósito simples: **facilitar o processo de adoção de animais e fortalecer o trabalho incrível que tantas ONGs já realizam todos os dias**. Sabemos que muitas dessas organizações usam redes sociais como Instagram e Facebook para divulgar animais e arrecadar doações — e isso faz total sentido, já que é onde o público está. Por isso, o AdotE não quer substituir esse trabalho, mas sim ser uma extensão prática e eficiente dele.
+## Tecnologias declaradas no POM
 
-Desenvolvemos uma plataforma intuitiva, com um fluxo de cadastro pensado para ser tão simples quanto postar em uma rede social. Cada ONG pode criar seu perfil, cadastrar animais para adoção de forma rápida e ainda incluir sua chave Pix, com geração automática de QR Code para facilitar doações.
+| Área | Tecnologias |
+|---|---|
+| Linguagem e build | Java 21, Spring Boot 4.2.0, Maven Wrapper e Lombok |
+| API e validação | Spring Web MVC e Jakarta Bean Validation |
+| Segurança | Spring Security OAuth2 Resource Server, com validação de JWT como direção de implementação |
+| Persistência e migrações | Spring Data JPA, Hibernate, driver PostgreSQL e Flyway com suporte a PostgreSQL |
+| Testes | Starters de teste do Spring Boot e Testcontainers com JUnit Jupiter e PostgreSQL |
 
-Outro ponto forte do AdotE é a centralização: ao reunir em um só lugar diversos animais disponíveis para adoção, **oferecemos aos adotantes uma busca mais organizada, segura e com filtros úteis como estado, cidade e espécie**. Isso ajuda a conectar quem quer adotar com quem precisa de apoio — de forma mais rápida, eficiente e com mais alcance.
+As versões declaradas estão no [pom.xml](pom.xml). A presença de uma dependência no POM indica a configuração do projeto, enquanto o roadmap registra o que já foi implementado e validado.
 
-Além disso, estamos construindo esse projeto lado a lado com as ONGs. Nosso plano de engajamento inclui contato direto com as organizações, escuta ativa das suas necessidades reais e adaptação constante da plataforma. Queremos que o AdotE seja visto como uma ferramenta aliada — acessível, funcional e feita sob medida para o dia a dia corrido e desafiador de quem luta por causas animais.
+## Funcionalidades de referência e integrações
 
-Juntos, podemos tornar a adoção mais fácil, acessível e humana para todos 🐾
+O produto existente inclui cadastro e login de organizações, gestão de animais com fotos, painel da organização, catálogo com filtros por estado, cidade e espécie, páginas públicas de organizações, doações via Pix com QR Code e gestão de pedidos de adoção.
 
-## Tecnologias Utilizadas 🚀
+O legado usava Java 17 e integrações e componentes como WebSocket para notificações, Mailgun para e-mail, serviços AWS e Caffeine para cache. Esses itens descrevem o legado. A reconstrução prevê revisar a integração de imagens e os requisitos de notificação, e-mail e deploy durante as fases correspondentes. A escolha de provedores e a necessidade de cache permanecem sujeitas aos requisitos do novo backend. [Contexto do produto](docs/PRODUCT.md) · [Auditoria do legado](docs/LEGACY_AUDIT.md)
 
-#### FrontEnd
+## Como contribuir
 
-- ReactJS
-- TypeScript
-- Tailwind CSS
-- Shadcn
-- Axios
-- Zod
-- React Hook Form
-- Zustand
-- React Router Dom
-- React Leaflet
-
-#### BackEnd
-
-Tecnologias utilizadas no back-end:
-
-- Java 17
-- Spring Boot
-- Spring Security
-- Spring Web
-- Spring Data JPA
-- Hibernate
-- PostgreSQL
-- Flyway (controle de versão do banco de dados)
-- JWT (autenticação e autorização)
-- Testes Unitários com JUnit5 e Mockito
-- BCrypt (hash de senhas)
-- WebSocket (notificações em tempo real)
-- Mailgun API (envio de e-mails com templates dinâmicos)
-- AWS EC2 (deploy da aplicação)
-- AWS Secrets Manager (segurança de credenciais)
-- Caffeine (cache em memória)
-- Rate Limiting por IP (prevenção de spam/abuso)
-- Maven
-- GitHub Actions (CI/CD)
-
----
-
-## Funcionalidades do Projeto ✏️
-
-- **Cadastro de Organizações e Login**: Organizações podem criar uma conta de forma simples e rápida. Após o cadastro, elas têm acesso completo à área administrativa da plataforma, podendo gerenciar seus animais e informações com total autonomia e segurança.
-
-- **Cadastro de Animais**: O processo de cadastro de animais no AdotE é simples e completo, desenvolvido para facilitar o dia a dia das organizações e garantir que os adotantes encontrem todas as informações necessárias em um só lugar. Ao cadastrar um novo animal, a organização pode preencher um formulário detalhado com dados como nome, tipo (cachorro ou gato), idade, sexo, porte, além de marcar se o animal está vacinado, castrado, vermifugado e se é sem raça definida (SRD). Também é possível incluir uma descrição mais pessoal sobre o pet, destacando sua história, temperamento ou necessidades específicas — tudo isso acompanhado de fotos.
-
-- **Dashboard da Organização**: Ao fazer login, a organização tem acesso a um painel exclusivo onde pode visualizar todos os seus animais cadastrados. Através do dashboard, é possível editar ou excluir perfis de animais já cadastrados, mantendo as informações sempre atualizadas.
-
-- **Busca com Filtros Personalizados**: Na página principal, os usuários encontram uma listagem com todos os animais disponíveis para adoção, acompanhada de filtros por estado, cidade, espécie e outros critérios. Isso facilita a busca e aumenta as chances de adoções mais assertivas.
-
-- **Lista de Organizações Cadastradas**: Além dos animais, os usuários também podem explorar as Organizações participantes do projeto. A listagem de organizações pode ser filtrada por estado e cidade, permitindo que os adotantes conheçam o trabalho das instituições próximas de onde vivem.
-
-- **Página Exclusiva para Cada Organização**: Cada organização cadastrada conta com uma página dedicada, onde são exibidos todos os animais sob sua responsabilidade, além de informações institucionais e a chave Pix da organização, com geração automática de QR Code para doações rápidas e seguras.
-
-- **Formulário de Adoção e Gerenciamento de Pedidos**: Os usuários podem preencher um formulário de adoção diretamente na página do animal desejado. Assim que o formulário é enviado, o adotante recebe um e-mail de confirmação e a ONG é notificada automaticamente. No painel administrativo da organização, há uma tela exclusiva onde é possível visualizar todos os formulários recebidos, organizados por animal. A ONG pode analisar as informações enviadas e optar por **aceitar** ou **recusar** o pedido. Em ambos os casos, o adotante é notificado por e-mail com a resposta.
-
-## Como Contribuir 🤝
-
-Se você deseja contribuir para o projeto, siga as instruções abaixo:
-
-- Fork este repositório.
-- Crie uma nova branch com suas alterações: `git checkout -b minha-branch`.
-- Faça as alterações desejadas e faça commit: `git commit -m 'minhas alterações'`.
-- Envie suas alterações para a branch principal: `git push origin minha-branch`.
-- Abra um Pull Request para que suas alterações sejam revisadas.
-
-## Feedback 💌
-
-Se você tiver algum feedback, por favor me deixe saber por meio de joaopedroolive@hotmail.com
+- Consulte [AGENTS.md](AGENTS.md) para as diretrizes de engenharia e o [roadmap](docs/ROADMAP.md) para a próxima etapa.
+- Revise os [ADRs](docs/adr/) ao propor mudanças que afetem a arquitetura ou a compatibilidade com o produto.
+- Abra um pull request com o contexto da mudança e as verificações realizadas.
 
 ## Participantes do projeto
+
 - Felipe Wai: [LinkedIn](https://www.linkedin.com/in/felipewai/)
 - Ryan Ferreira: [LinkedIn](https://www.linkedin.com/in/ryanferreira26/)
 - João Pedro O. M.: [LinkedIn](https://www.linkedin.com/in/joaopedroom/)
