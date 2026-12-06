@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: adote-api
+
+  config:
+    import: "optional:file:./.env[.properties]"
+
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+
+  flyway:
+    enabled: true
