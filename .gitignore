@@ -72,7 +72,6 @@ id_ed25519
 /VALIDATION_REPORT*.md
 
 ### Private project documentation ###
-/docs/
 /AGENTS.md
 
 ### Python ###
