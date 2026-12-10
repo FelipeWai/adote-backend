@@ -20,3 +20,10 @@ adote:
   documentos:
     politica-privacidade:
       versao-vigente: "1.0"
+
+springdoc:
+  api-docs:
+    enabled: false
+  swagger-ui:
+    enabled: false
+  override-with-generic-response: false
