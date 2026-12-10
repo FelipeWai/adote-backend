@@ -51,7 +51,7 @@ Use injeção por construtor. Prefira dependências diretas entre componentes co
 
 A direção prevista usa Spring Security e JWT. Prefira OAuth2 Resource Server para validar JWT e autenticar requisições, usando os recursos nativos quando suficientes. A emissão pode ocorrer na própria aplicação por meio do suporte JWT do Spring Security. Um Authorization Server OAuth2 completo está fora dos requisitos atuais.
 
-Defina identidade, hash seguro da senha, claims e expiração, ativação, recuperação e erros de autenticação e autorização. Use BCrypt ou outro mecanismo seguro aprovado. Adote papéis quando exigidos pelo produto e verifique a titularidade independentemente do papel antes de autorizar o acesso a recursos de outra ONG. As decisões detalhadas serão estabelecidas nos módulos correspondentes.
+Defina identidade, hash seguro da senha, claims e expiração, ativação, recuperação e erros de autenticação e autorização. Adote papéis quando exigidos pelo produto e verifique a titularidade independentemente do papel antes de autorizar o acesso a recursos de outra ONG. O cadastro usa Argon2id e uma configuração temporária do Spring Security. [Cadastro e identidade](../modulos/cadastro-e-identidade/README.md)
 
 ## 7. Banco de dados e persistência
 
@@ -61,7 +61,7 @@ Avalie chaves, nulabilidade, unicidade, restrições de verificação, índices,
 
 ## 8. Transações
 
-Prefira delimitar transações nos serviços. Preserve a atomicidade em operações relacionadas, incluindo conclusão e transições da adoção, cadastro de animais, ativação e recuperação de conta. Avalie concorrência antes de escolher restrições ou bloqueios otimistas ou pessimistas.
+Prefira delimitar transações nos serviços. Preserve a atomicidade em operações relacionadas, incluindo conclusão e transições da adoção, cadastro de animais, ativação e recuperação de conta. Avalie concorrência antes de escolher restrições ou bloqueios otimistas ou pessimistas. No cadastro de ONG, o serviço coordena as quatro gravações e o PostgreSQL garante a unicidade sob concorrência. [ADR 0004](adr/0004-atomicidade-cadastro.md)
 
 Rollback do banco não desfaz e-mails, uploads e outros efeitos externos. Defina como tratar falhas, execução após commit, idempotência, retentativas e compensações. Considere outbox ou mensageria quando os requisitos de confiabilidade justificarem.
 
@@ -69,7 +69,13 @@ Rollback do banco não desfaz e-mails, uploads e outros efeitos externos. Defina
 
 Prefira endpoints orientados a recursos, métodos e códigos HTTP coerentes, DTOs validados, contratos explícitos, paginação e filtros consistentes. Avalie impactos no frontend e coordene mudanças em rotas, campos, respostas e status. Defina e verifique os contratos conforme cada módulo for implementado.
 
-Use Bean Validation para estrutura da requisição, componentes da aplicação para regras de negócio e restrições de banco para invariantes críticas. Centralize erros com recursos como `RestControllerAdvice`. Prefira `ProblemDetail` quando compatível ou após coordenar o contrato. Defina o tratamento de erros de autenticação e autorização. Proteja detalhes de implementação, exceções internas e dados sensíveis.
+Use Bean Validation para estrutura da requisição, componentes da aplicação para regras de negócio e restrições de banco para invariantes críticas. Centralize erros com recursos como `RestControllerAdvice`. Defina o tratamento de erros de autenticação e autorização. Proteja detalhes de implementação, exceções internas e dados sensíveis. O cadastro usa `ProblemDetail` para os erros mapeados e preserva a resolução nativa de status e segurança. [Contrato de erros](../modulos/cadastro-e-identidade/README.md#erros)
+
+### Documentação OpenAPI
+
+Cada funcionalidade pode documentar suas operações em uma interface no pacote `documentation`. `CadastroApi` declara a documentação de `POST /ongs`. O controller mantém os mapeamentos MVC e a validação executável. O Springdoc gera os schemas dos DTOs e reutiliza `AdoteProblem` para os erros padronizados. Um `OperationCustomizer` associa o exemplo de cadastro ao método da interface implementado pelo controller e usa a versão vigente de aceite da configuração. O status `406` mantém a descrição de negociação nativa do MVC.
+
+`OpenApiConfig` fornece os metadados globais. Cada operação declara suas respostas aplicáveis sem a inclusão automática de respostas do advice global. O perfil `dev` habilita UI e especificação, e o Spring Security libera os GETs correspondentes de acordo com essas propriedades. [Acesso local ao Swagger](../../README.md#swagger-e-openapi)
 
 ## 10. Integrações externas
 

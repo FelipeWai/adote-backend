@@ -32,8 +32,10 @@ Critério de conclusão: a aplicação inicia, conecta ao PostgreSQL, executa as
 
 A [modelagem](../banco-de-dados/modelagem-cadastro.md) já define contas, vínculos com ONGs, status e armazenamento de tokens de ativação e recuperação.
 
+A conta responsável e o hash Argon2id são persistidos no cadastro da ONG. A configuração do Spring Security é temporária. [Cadastro e identidade](../modulos/cadastro-e-identidade/README.md)
+
 - Revisar a autenticação legada, tipos de conta, requisitos de identidade e vínculo com a ONG.
-- Implementar persistência de contas, Spring Security, hash de senha, autenticação, emissão e validação de JWT.
+- Implementar a autenticação definitiva, a emissão e a validação de JWT.
 - Definir erros de autenticação e autorização e verificar titularidade de recursos.
 - Implementar geração, hash, validação, expiração, limites de tentativa e uso único de tokens, além do envio de e-mails e tratamento de falhas.
 - Testar autenticação e autorização. A ativação e a recuperação podem ser concluídas nesta fase ou na de ONGs conforme suas dependências.
@@ -44,11 +46,10 @@ Critério de conclusão: a aplicação oferece autenticação segura e uma base 
 
 **Status** Em andamento.
 
-Perfis, endereços e histórico versionado de aceites já têm estrutura no banco.
+O cadastro público já cria ONG, endereço, conta responsável e aceite versionado em uma transação. [Demanda 0003](../demandas/0003-implementacao-cadastro/README.md)
 
-- Inspecionar a funcionalidade legada e revisar os requisitos de cadastro.
-- Implementar cadastro e gestão de perfil em Java, com persistência transacional da ONG, do endereço e do responsável.
-- Implementar a captura e a persistência dos aceites, a ativação quando necessária e os perfis públicos.
+- Implementar a gestão e a consulta pública de perfis de ONG.
+- Coordenar a ativação de contas com a fase de identidade.
 - Validar titularidade da ONG, preservar contratos relevantes do frontend e testar regras e autorização.
 
 Critério de conclusão: as ONGs conseguem realizar as operações existentes no novo backend.
@@ -110,7 +111,7 @@ Use os estados **Não iniciada**, **Em andamento**, **Bloqueada** e **Concluída
 
 ## 6. Foco atual
 
-A modelagem de cadastro e autenticação no banco está concluída. O próximo trabalho envolve os fluxos Java das fases 02 e 03. A migração de dados existentes é uma atividade separada. [Mapeamento legado](../legado/mapeamento-cadastro.md)
+A modelagem e o cadastro funcional de ONGs estão implementados. As fases 02 e 03 seguem com autenticação, ativação e gestão de perfis. A migração de dados existentes é uma atividade separada. [Mapeamento legado](../legado/mapeamento-cadastro.md)
 
 ## 7. Princípio orientador
 

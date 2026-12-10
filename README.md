@@ -8,7 +8,9 @@ Consulte o [índice da documentação](docs/README.md) para navegar pelas refer�
 
 ## Estado do backend
 
-O backend já tem a modelagem de cadastro e autenticação em PostgreSQL, com cinco migrations Flyway e testes de integridade. Os fluxos de cadastro e autenticação em Java ainda estão pendentes. A arquitetura adotada é um monólito modular em Spring Boot, organizado por domínio, com o fluxo típico Controller → Service → Repository. [Modelagem](docs/banco-de-dados/modelagem-cadastro.md) · [Roadmap](docs/produto/roadmap.md) · [Arquitetura](docs/arquitetura/arquitetura.md)
+O backend já tem a modelagem de cadastro e autenticação em PostgreSQL, com cinco migrations Flyway e testes de integridade. O cadastro público de ONGs já está disponível em `POST /ongs` e persiste ONG, endereço, responsável e aceite da política de privacidade em uma transação. Autenticação definitiva e ativação de contas seguem no roteiro. [Contrato de cadastro](docs/modulos/cadastro-e-identidade/README.md) · [Demanda 0003](docs/demandas/0003-implementacao-cadastro/README.md)
+
+A arquitetura adotada é um monólito modular em Spring Boot, organizado por domínio, com o fluxo típico Controller → Service → Repository. [Modelagem](docs/banco-de-dados/modelagem-cadastro.md) · [Roadmap](docs/produto/roadmap.md) · [Arquitetura](docs/arquitetura/arquitetura.md)
 
 ## Tecnologias declaradas no POM
 
@@ -25,6 +27,16 @@ As versões declaradas estão no [pom.xml](pom.xml). A presença de uma dependê
 ## PostgreSQL local
 
 Consulte o [setup local](docs/desenvolvimento/setup-local.md) para configurar o PostgreSQL e iniciar a aplicação.
+
+## Swagger e OpenAPI
+
+Inicie o backend com o perfil `dev` conforme o [setup local](docs/desenvolvimento/setup-local.md). Esse perfil disponibiliza a documentação na porta padrão da aplicação.
+
+- Swagger UI em `http://localhost:8080/swagger-ui/index.html`. O caminho `/swagger-ui.html` redireciona para a interface.
+- OpenAPI JSON em `http://localhost:8080/v3/api-docs`.
+- OpenAPI YAML em `http://localhost:8080/v3/api-docs.yaml`.
+
+A UI e a especificação ficam desabilitadas por padrão. No Try it out de `POST /ongs`, use o exemplo de cadastro gerado para a versão vigente da política de privacidade. A operação grava dados no banco do ambiente em uso.
 
 ## Testes
 
