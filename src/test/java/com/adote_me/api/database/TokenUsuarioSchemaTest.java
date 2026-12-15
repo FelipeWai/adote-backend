@@ -27,18 +27,22 @@ class TokenUsuarioSchemaTest {
     private JdbcTemplate jdbcTemplate;
 
     private Long insertToken(Long usuarioId, String finalidade) {
+        return insertToken(usuarioId, finalidade, "a".repeat(64));
+    }
+
+    private Long insertToken(Long usuarioId, String finalidade, String tokenHash) {
         return jdbcTemplate.queryForObject("""
                 INSERT INTO tokens_usuario (usuario_id, finalidade, token_hash, expira_em)
                 VALUES (?, ?, ?, CURRENT_TIMESTAMP + INTERVAL '1 hour')
                 RETURNING id
-                """, Long.class, usuarioId, finalidade, "a".repeat(64));
+                """, Long.class, usuarioId, finalidade, tokenHash);
     }
 
     @Test
     void shouldInsertTokensForDifferentPurposes() {
         Long usuarioId = insertUsuario(jdbcTemplate);
         Long ativacaoId = insertToken(usuarioId, "ATIVACAO_CONTA");
-        Long recuperacaoId = insertToken(usuarioId, "RECUPERACAO_SENHA");
+        Long recuperacaoId = insertToken(usuarioId, "RECUPERACAO_SENHA", "b".repeat(64));
 
         assertThat(ativacaoId).isPositive();
         assertThat(recuperacaoId).isPositive().isNotEqualTo(ativacaoId);
@@ -63,7 +67,7 @@ class TokenUsuarioSchemaTest {
         Long outraOngId = insertOng(jdbcTemplate, "12345678000276");
         Long outroUsuarioId = insertUsuario(jdbcTemplate, outraOngId, "98765432100", "outro@example.org");
         insertToken(usuarioId, "ATIVACAO_CONTA");
-        insertToken(outroUsuarioId, "ATIVACAO_CONTA");
+        insertToken(outroUsuarioId, "ATIVACAO_CONTA", "b".repeat(64));
 
         assertThat(jdbcTemplate.queryForList("""
                 SELECT usuario_id FROM tokens_usuario WHERE finalidade = ?
@@ -83,7 +87,18 @@ class TokenUsuarioSchemaTest {
         insertToken(usuarioId, "ATIVACAO_CONTA");
 
         assertConstraintViolation("23505", "uq_tokens_usuario_finalidade",
-                () -> insertToken(usuarioId, "ATIVACAO_CONTA"));
+                () -> insertToken(usuarioId, "ATIVACAO_CONTA", "b".repeat(64)));
+    }
+
+    @Test
+    void shouldRejectDuplicateTokenHashAcrossUsuariosAndFinalidades() {
+        Long usuarioId = insertUsuario(jdbcTemplate);
+        Long outraOngId = insertOng(jdbcTemplate, "12345678000276");
+        Long outroUsuarioId = insertUsuario(jdbcTemplate, outraOngId, "98765432100", "outro@example.org");
+        insertToken(usuarioId, "ATIVACAO_CONTA");
+
+        assertConstraintViolation("23505", "uq_tokens_usuario_token_hash",
+                () -> insertToken(outroUsuarioId, "RECUPERACAO_SENHA"));
     }
 
     @Test

@@ -22,7 +22,9 @@ public interface CadastroApi {
             description = """
                     Cadastro público da ONG, do endereço, do responsável e do aceite da política de privacidade
                     em uma única transação. O responsável inicia com cargo RESPONSAVEL e status PENDENTE.
-                    A operação não gera tokens de autenticação ou ativação.
+                    O cadastro gera um token de ativação válido por 24 horas. Quando habilitado, o envio
+                    é solicitado após o commit. O usuário permanece PENDENTE até a ativação.
+                    Não são emitidos tokens de autenticação.
 
                     Informe application/json em Accept ou deixe o cabeçalho ausente.
                     Para aceitar os dois formatos, informe application/json, application/problem+json.

@@ -1,6 +1,9 @@
 package com.adote_me.api.shared.documentation;
 
 import com.adote_me.api.cadastro.service.CadastroService;
+import com.adote_me.api.usuario.ativacao.AtivacaoContaService;
+import com.adote_me.api.usuario.ativacao.ReenvioAtivacaoService;
+import com.adote_me.api.usuario.token.TokenUsuarioService;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -25,6 +28,15 @@ class OpenApiDisabledTest {
 
     @MockitoBean
     private CadastroService cadastroService;
+
+    @MockitoBean
+    private TokenUsuarioService tokenUsuarioService;
+
+    @MockitoBean
+    private AtivacaoContaService ativacaoContaService;
+
+    @MockitoBean
+    private ReenvioAtivacaoService reenvioAtivacaoService;
 
     @ParameterizedTest
     @ValueSource(strings = {

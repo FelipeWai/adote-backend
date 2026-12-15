@@ -37,8 +37,8 @@ A conta responsável e o hash Argon2id são persistidos no cadastro da ONG. A co
 - Revisar a autenticação legada, tipos de conta, requisitos de identidade e vínculo com a ONG.
 - Implementar a autenticação definitiva, a emissão e a validação de JWT.
 - Definir erros de autenticação e autorização e verificar titularidade de recursos.
-- Implementar geração, hash, validação, expiração, limites de tentativa e uso único de tokens, além do envio de e-mails e tratamento de falhas.
-- Testar autenticação e autorização. A ativação e a recuperação podem ser concluídas nesta fase ou na de ONGs conforme suas dependências.
+- [Ativação e reenvio](../demandas/0004-ativacao-conta/README.md) implementados com token de uso único, envio após commit e limites por IP. Entrega real confirmada pelo desenvolvedor. Integrar o frontend e definir requisitos próprios de recuperação.
+- Testar autenticação e autorização. A recuperação permanece pendente.
 
 Critério de conclusão: a aplicação oferece autenticação segura e uma base confiável de autorização para operações protegidas.
 
@@ -49,7 +49,7 @@ Critério de conclusão: a aplicação oferece autenticação segura e uma base 
 O cadastro público já cria ONG, endereço, conta responsável e aceite versionado em uma transação. [Demanda 0003](../demandas/0003-implementacao-cadastro/README.md)
 
 - Implementar a gestão e a consulta pública de perfis de ONG.
-- Coordenar a ativação de contas com a fase de identidade.
+- Validar a integração do frontend com a ativação.
 - Validar titularidade da ONG, preservar contratos relevantes do frontend e testar regras e autorização.
 
 Critério de conclusão: as ONGs conseguem realizar as operações existentes no novo backend.
@@ -111,7 +111,7 @@ Use os estados **Não iniciada**, **Em andamento**, **Bloqueada** e **Concluída
 
 ## 6. Foco atual
 
-A modelagem e o cadastro funcional de ONGs estão implementados. As fases 02 e 03 seguem com autenticação, ativação e gestão de perfis. A migração de dados existentes é uma atividade separada. [Mapeamento legado](../legado/mapeamento-cadastro.md)
+A modelagem e o cadastro funcional de ONGs estão implementados. As fases 02 e 03 seguem com autenticação e gestão de perfis. A migração de dados existentes é uma atividade separada. [Mapeamento legado](../legado/mapeamento-cadastro.md)
 
 ## 7. Princípio orientador
 

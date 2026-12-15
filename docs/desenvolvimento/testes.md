@@ -4,7 +4,7 @@
 
 `TestcontainersConfiguration` declara um bean `PostgreSQLContainer` gerenciado pelo Spring com a imagem `postgres:17`. A anotação `@ServiceConnection` fornece ao Spring Boot os dados de conexão do contêiner. Os testes de schema e `ApiApplicationTests` importam essa configuração e ativam o perfil `test` com `@ActiveProfiles("test")`. O banco de testes é independente do PostgreSQL do Docker Compose de desenvolvimento.
 
-Ao inicializar o contexto com um banco vazio, o Spring Boot executa o Flyway, que aplica V1–V5 de `src/main/resources/db/migration`. O Hibernate está configurado para validar o schema. Os testes de integridade usam `JdbcTemplate` para exercitar diretamente as restrições do PostgreSQL.
+Ao inicializar o contexto com um banco vazio, o Spring Boot executa o Flyway, que aplica V1–V6 de `src/main/resources/db/migration`. O Hibernate está configurado para validar o schema. Os testes de integridade usam `JdbcTemplate` para exercitar diretamente as restrições do PostgreSQL.
 
 ## 2. Isolamento e asserções
 
@@ -36,13 +36,15 @@ Uma instrução rejeitada pode deixar a transação abortada até o rollback. Ca
 | `GlobalExceptionHandlerTest` | Contrato de erros, mapeamento de constraints e preservação de exceções do framework. |
 | `CadastroControllerTest` | MVC, validação, negociação de conteúdo, segurança e respostas públicas. |
 | `CadastroIntegrationTest` | Fluxo completo, commit, rollback e concorrência com PostgreSQL real. |
-| Cinco classes `*SchemaTest` | Restrições PostgreSQL das migrations V1–V5. |
+| Cinco classes `*SchemaTest` | Restrições PostgreSQL das migrations V1–V6. |
 
 Os testes usam JUnit e AssertJ. Mockito isola as dependências nos testes unitários e o serviço nos testes MVC focados. A integração usa MockMvc com filtros reais, Testcontainers e `JdbcTemplate`, sem mocks do fluxo principal e sem `@Transactional` externo.
 
 O contexto MVC da integração tem seu próprio contêiner, separado do contexto dos testes de schema. Após cada caso, `TRUNCATE` agrupa as tabelas dependentes e suas referências, incluindo `tokens_usuario`, e preserva o histórico do Flyway e as sequências. O trigger de rollback e o lock de sincronização atuam apenas no banco de teste. [Estratégias e resultados](../demandas/0003-implementacao-cadastro/validacao.md)
 
 `OpenApiEnabledTest` verifica Swagger UI, arquivos estáticos, JSON, YAML e a especificação de cadastro gerada pelo Springdoc com o perfil `dev`. O exemplo gerado é verificado pelo `AceiteValidator` real e enviado ao MVC com `Accept: application/json`. `CadastroOpenApiConfigTest` verifica que um método homônimo de outro controller não recebe o exemplo de cadastro. `OpenApiDisabledTest` confirma que as rotas ficam protegidas e sem mapeamento fora do perfil habilitado. Os contextos MVC usam a configuração real de segurança e dispensam PostgreSQL isolando o serviço de cadastro.
+
+O [fluxo de ativação](../demandas/0004-ativacao-conta/README.md) usa MockMvc, relógio controlado e PostgreSQL. CadastroAtivacaoIntegrationTest captura o HTML substituindo EmailService. ResendEmailServiceTest intercepta o transporte ou usa servidor local. Os testes de disputa usam conexões independentes e os testes do limitador controlam o tempo monotônico. OpenApiEnabledTest valida também as duas operações de ativação.
 
 ## 4. Mockito como agente Java
 

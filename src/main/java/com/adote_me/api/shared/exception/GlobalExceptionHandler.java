@@ -3,6 +3,7 @@ package com.adote_me.api.shared.exception;
 import com.adote_me.api.cadastro.exception.AceiteInvalidoException;
 import com.adote_me.api.cadastro.exception.CnpjJaCadastradoException;
 import com.adote_me.api.cadastro.exception.EmailJaCadastradoException;
+import com.adote_me.api.usuario.ativacao.exception.TokenAtivacaoInvalidoException;
 import lombok.extern.slf4j.Slf4j;
 import org.hibernate.exception.ConstraintViolationException;
 import org.springframework.core.annotation.AnnotatedElementUtils;
@@ -60,6 +61,11 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
                 status,
                 request
         );
+    }
+
+    @ExceptionHandler(TokenAtivacaoInvalidoException.class)
+    public ProblemDetail handleTokenInvalido(TokenAtivacaoInvalidoException ex) {
+        return criarProblema(HttpStatus.BAD_REQUEST, CodigoErro.TOKEN_ATIVACAO_INVALIDO, ex.getMessage());
     }
 
     @ExceptionHandler(DadosInvalidosException.class)

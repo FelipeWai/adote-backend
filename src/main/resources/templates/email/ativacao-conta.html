@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ative sua conta na AdotE</title>
+</head>
+
+<body style="font-family: Arial, sans-serif;
+             margin: 0;
+             padding: 20px;
+             background-color: #f4f4f4;
+             text-align: center;">
+
+<div style="max-width: 500px;
+            margin: 20px auto;
+            background-color: #ffffff;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);">
+
+    <div style="padding: 20px 0; text-align: center;">
+        <img src="{{logoUrl}}"
+             alt="AdotE"
+             style="max-height: 80px;
+                    max-width: 90%;
+                    display: inline-block;">
+    </div>
+
+    <div style="height: 1px;
+                background-color: #d16c00;
+                width: 100%;">
+    </div>
+
+    <div style="padding: 30px;">
+
+        <h1 style="color: #d16c00;
+                   font-size: 28px;
+                   margin-bottom: 25px;">
+            Ative sua conta
+        </h1>
+
+        <p style="font-size: 24px;
+                  font-weight: bold;
+                  color: #d16c00;">
+            Olá, {{nome}}!
+        </p>
+
+        <p style="font-size: 18px; line-height: 1.5;">
+            Seja bem-vindo à AdotE!
+            Para concluir seu cadastro, confirme seu endereço
+            de e-mail clicando no botão abaixo.
+        </p>
+
+        <div style="background-color: #f9f9f9;
+                    border-radius: 5px;
+                    padding: 20px;
+                    margin: 25px 0;
+                    border-left: 4px solid #d16c00;">
+
+            <a href="{{linkAtivacao}}"
+               style="display: inline-block;
+                      background-color: #d16c00;
+                      color: #ffffff;
+                      padding: 15px 30px;
+                      text-decoration: none;
+                      border-radius: 5px;
+                      font-size: 18px;
+                      font-weight: bold;">
+                Ativar minha conta
+            </a>
+
+        </div>
+
+        <p style="font-size: 16px; line-height: 1.5;">
+            Este link é válido por <strong>24 horas</strong>.
+            Caso expire, você poderá solicitar um novo link de ativação.
+        </p>
+
+        <p style="font-size: 14px; color: #666666; line-height: 1.5;">
+            Caso não tenha solicitado este cadastro,
+            ignore este e-mail.
+        </p>
+
+        <div style="margin-top: 30px;
+                    text-align: center;
+                    font-size: 12px;
+                    color: #777777;">
+
+            <p>
+                Esta é uma mensagem automática.
+                Por favor, não responda este e-mail.
+            </p>
+
+            <p>
+                &copy; AdotE — Todos os direitos reservados.
+            </p>
+
+        </div>
+
+    </div>
+</div>
+
+</body>
+</html>

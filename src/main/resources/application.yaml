@@ -16,7 +16,29 @@ spring:
   flyway:
     enabled: true
 
+server:
+  forward-headers-strategy: none
+
 adote:
+  cors:
+    allowed-origins: ${CORS_ALLOWED_ORIGINS:}
+  limites:
+    max-ips: 10000
+    ativacao: 10
+    intervalo-ativacao: 1m
+    reenvio: 5
+    intervalo-reenvio: 10m
+  email:
+    enabled: ${EMAIL_ENABLED:false}
+    allowed-recipients: ${EMAIL_ALLOWED_RECIPIENTS:}
+    logo-url: ${EMAIL_LOGO_URL:}
+    resend:
+      api-key: ${RESEND_API_KEY:}
+      from: ${EMAIL_FROM:}
+      connect-timeout: 2s
+      read-timeout: 5s
+  frontend:
+    base-url: ${FRONTEND_BASE_URL:}
   documentos:
     politica-privacidade:
       versao-vigente: "1.0"
@@ -27,3 +49,10 @@ springdoc:
   swagger-ui:
     enabled: false
   override-with-generic-response: false
+
+logging:
+  level:
+    # O detalhe de violações de unicidade do PostgreSQL pode conter o e-mail.
+    org.hibernate.orm.jdbc.error: ERROR
+    org.apache.hc.client5.http.wire: OFF
+    org.apache.hc.client5.http.headers: OFF

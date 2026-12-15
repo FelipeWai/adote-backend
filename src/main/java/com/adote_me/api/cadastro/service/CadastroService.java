@@ -10,13 +10,15 @@ import com.adote_me.api.ong.entity.Ong;
 import com.adote_me.api.ong.repository.EnderecoOngRepository;
 import com.adote_me.api.ong.repository.OngRepository;
 import com.adote_me.api.shared.exception.DadosInvalidosException;
+import com.adote_me.api.usuario.ativacao.event.TokenAtivacaoEmitidoEvent;
 import com.adote_me.api.usuario.entity.AceiteUsuario;
 import com.adote_me.api.usuario.entity.Usuario;
 import com.adote_me.api.usuario.repository.AceiteUsuarioRepository;
 import com.adote_me.api.usuario.repository.UsuarioRepository;
+import com.adote_me.api.usuario.token.TokenUsuarioService;
 import jakarta.validation.ConstraintViolation;
-import jakarta.validation.ConstraintViolationException;
 import jakarta.validation.Validator;
+import org.springframework.context.ApplicationEventPublisher;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
@@ -37,6 +39,9 @@ public class CadastroService {
     private final EnderecoOngRepository enderecoOngRepository;
     private final UsuarioRepository usuarioRepository;
     private final AceiteUsuarioRepository aceiteUsuarioRepository;
+
+    private final TokenUsuarioService tokenUsuarioService;
+    private final ApplicationEventPublisher eventPublisher;
 
     @Transactional
     public CadastroResponse cadastrar(CadastroRequest request) {
@@ -97,6 +102,11 @@ public class CadastroService {
                     )
             );
         }
+
+        String tokenOriginal = tokenUsuarioService.emitirTokenAtivacao(usuario);
+        eventPublisher.publishEvent(new TokenAtivacaoEmitidoEvent(
+                usuario.getEmail(), usuario.getNome(), tokenOriginal
+        ));
 
         return new CadastroResponse(
                 ong.getId(),

@@ -1,0 +1,100 @@
+{
+  "info": {
+    "name": "AdotE 0004 · local",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "email",
+      "value": "contato@example.invalid"
+    },
+    {
+      "key": "token",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "Cadastrar",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, application/problem+json"
+          }
+        ],
+        "url": "{{baseUrl}}/ongs",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"ong\": {\n    \"nome\": \"Abrigo Ficticio\",\n    \"cnpj\": \"70B0XZ010UTA84\",\n    \"telefone\": \"11900000000\"\n  },\n  \"endereco\": {\n    \"cep\": \"01001000\",\n    \"logradouro\": \"Rua de Teste\",\n    \"numero\": \"10\",\n    \"complemento\": \"\",\n    \"bairro\": \"Centro\",\n    \"cidade\": \"Sao Paulo\",\n    \"uf\": \"SP\"\n  },\n  \"responsavel\": {\n    \"nome\": \"Pessoa Ficticia\",\n    \"cpf\": \"52998224725\",\n    \"email\": \"{{email}}\",\n    \"senha\": \"senha-ficticia\"\n  },\n  \"aceites\": [\n    {\n      \"tipoDocumento\": \"POLITICA_PRIVACIDADE\",\n      \"versaoDocumento\": \"1.0\"\n    }\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Reenviar",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, application/problem+json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/ativacao/reenviar",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"{{email}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "Ativar",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json, application/problem+json"
+          }
+        ],
+        "url": "{{baseUrl}}/auth/ativacao",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"token\": \"{{token}}\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      }
+    }
+  ]
+}
