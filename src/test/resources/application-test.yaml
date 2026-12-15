@@ -1,0 +1,5 @@
+adote:
+  cors:
+    allowed-origins: []
+  email:
+    enabled: false

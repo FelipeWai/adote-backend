@@ -3,7 +3,9 @@ package com.adote_me.api.cadastro.integration;
 import com.adote_me.api.TestcontainersConfiguration;
 import com.adote_me.api.cadastro.exception.CnpjJaCadastradoException;
 import com.adote_me.api.cadastro.exception.EmailJaCadastradoException;
+import com.adote_me.api.shared.email.EmailService;
 import com.adote_me.api.shared.exception.CodigoErro;
+import com.adote_me.api.usuario.ativacao.event.TokenAtivacaoEmitidoEvent;
 import com.jayway.jsonpath.JsonPath;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
@@ -12,6 +14,7 @@ import org.junit.jupiter.api.parallel.ExecutionMode;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.postgresql.util.PSQLException;
+import org.springframework.beans.factory.ObjectProvider;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -21,6 +24,8 @@ import org.springframework.http.MediaType;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.event.ApplicationEvents;
+import org.springframework.test.context.event.RecordApplicationEvents;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.MvcResult;
 
@@ -39,7 +44,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
-@SpringBootTest
+@SpringBootTest(properties = "adote.email.enabled=false")
+@RecordApplicationEvents
 @AutoConfigureMockMvc
 @Import(TestcontainersConfiguration.class)
 @ActiveProfiles("test")
@@ -54,6 +60,12 @@ class CadastroIntegrationTest {
 
     @Autowired
     private MockMvc mockMvc;
+
+    @Autowired
+    private ApplicationEvents events;
+
+    @Autowired
+    private ObjectProvider<EmailService> senders;
 
     @Autowired
     private JdbcTemplate jdbc;
@@ -75,10 +87,26 @@ class CadastroIntegrationTest {
     }
 
     @Test
+    void shouldRenewWithoutEmailInfrastructure() throws Exception {
+        status().isCreated().match(submit(registration(CNPJ, EMAIL)));
+        jdbc.update("UPDATE tokens_usuario SET gerado_em = gerado_em - interval '60 seconds'");
+        String previous = jdbc.queryForObject("SELECT token_hash FROM tokens_usuario", String.class);
+        mockMvc.perform(post("/auth/ativacao/reenviar").contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"" + EMAIL + "\"}"))
+                .andExpect(status().isAccepted())
+                .andExpect(jsonPath("$.message").value(
+                        "Caso exista uma conta elegível para ativação, um novo link poderá ser enviado."));
+        assertThat(jdbc.queryForObject("SELECT token_hash FROM tokens_usuario", String.class))
+                .isNotEqualTo(previous);
+    }
+
+    @Test
     void shouldCommitNormalizedRegistrationAndStoreArgon2idHash() throws Exception {
         Instant beforeRequest = Instant.now();
         var response = submit(registration(CNPJ, "Contato@EXAMPLE.INVALID"));
         Instant afterRequest = Instant.now();
+        assertThat(senders.stream()).isEmpty();
+        assertThat(events.stream(TokenAtivacaoEmitidoEvent.class)).hasSize(1);
 
         var rows = assertCompleteRegistration(response, CNPJ, EMAIL);
         assertThat(rows.ong())
@@ -137,6 +165,7 @@ class CadastroIntegrationTest {
             assertProblem(response, 409, EMAIL_JA_CADASTRADO);
             assertThat(response.getResolvedException()).isInstanceOf(EmailJaCadastradoException.class);
         }
+        assertThat(events.stream(TokenAtivacaoEmitidoEvent.class)).hasSize(1);
         assertThat(readRegistrations()).isEqualTo(before);
     }
 
@@ -292,7 +321,7 @@ class CadastroIntegrationTest {
         return registration(cnpj, email, "POLITICA_PRIVACIDADE", currentVersion);
     }
 
-    private String registration(String cnpj, String email, String document, String version) {
+    static String registration(String cnpj, String email, String document, String version) {
         return """
                 {
                   "ong": {"nome": "  Abrigo Ficticio  ", "cnpj": "%s", "telefone": "11900000000"},
@@ -326,6 +355,8 @@ class CadastroIntegrationTest {
         assertThat(rows.acceptance()).containsEntry("usuario_id", userId.longValue())
                 .containsEntry("tipo_documento", "POLITICA_PRIVACIDADE")
                 .containsEntry("versao_documento", currentVersion);
+        assertThat(records.get(4).getFirst()).containsEntry("usuario_id", userId.longValue())
+                .containsEntry("finalidade", "ATIVACAO_CONTA");
         return rows;
     }
 
@@ -341,6 +372,7 @@ class CadastroIntegrationTest {
     }
 
     private void assertNoRegistrations() {
+        assertThat(events.stream(TokenAtivacaoEmitidoEvent.class)).isEmpty();
         readRegistrations().forEach(table -> assertThat(table).isEmpty());
     }
 
@@ -348,7 +380,8 @@ class CadastroIntegrationTest {
         return List.of(jdbc.queryForList("SELECT * FROM ongs ORDER BY id"),
                 jdbc.queryForList("SELECT * FROM enderecos_ong ORDER BY id"),
                 jdbc.queryForList("SELECT * FROM usuarios ORDER BY id"),
-                jdbc.queryForList("SELECT * FROM aceites_usuario ORDER BY id"));
+                jdbc.queryForList("SELECT * FROM aceites_usuario ORDER BY id"),
+                jdbc.queryForList("SELECT * FROM tokens_usuario ORDER BY id"));
     }
 
     private static PSQLException postgresCause(Throwable failure) {

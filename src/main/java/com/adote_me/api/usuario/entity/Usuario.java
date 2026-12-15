@@ -74,4 +74,12 @@ public class Usuario {
         this.cargo = CargoUsuario.RESPONSAVEL;
         this.status = StatusUsuario.PENDENTE;
     }
+
+    public void ativar() {
+        if (!this.getStatus().equals(StatusUsuario.PENDENTE)){
+            throw new IllegalStateException("Somente usuários pendentes podem ser ativados.");
+        }
+
+        this.status = StatusUsuario.ATIVO;
+    }
 }

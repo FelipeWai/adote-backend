@@ -61,7 +61,7 @@ Avalie chaves, nulabilidade, unicidade, restrições de verificação, índices,
 
 ## 8. Transações
 
-Prefira delimitar transações nos serviços. Preserve a atomicidade em operações relacionadas, incluindo conclusão e transições da adoção, cadastro de animais, ativação e recuperação de conta. Avalie concorrência antes de escolher restrições ou bloqueios otimistas ou pessimistas. No cadastro de ONG, o serviço coordena as quatro gravações e o PostgreSQL garante a unicidade sob concorrência. [ADR 0004](adr/0004-atomicidade-cadastro.md)
+Prefira delimitar transações nos serviços. Preserve a atomicidade em operações relacionadas, incluindo conclusão e transições da adoção, cadastro de animais, ativação e recuperação de conta. Avalie concorrência antes de escolher restrições ou bloqueios otimistas ou pessimistas. No cadastro de ONG, o serviço coordena as gravações, incluindo a emissão de ativação, e o PostgreSQL garante a unicidade sob concorrência. [ADR 0004](adr/0004-atomicidade-cadastro.md)
 
 Rollback do banco não desfaz e-mails, uploads e outros efeitos externos. Defina como tratar falhas, execução após commit, idempotência, retentativas e compensações. Considere outbox ou mensageria quando os requisitos de confiabilidade justificarem.
 
@@ -78,6 +78,8 @@ Cada funcionalidade pode documentar suas operações em uma interface no pacote 
 `OpenApiConfig` fornece os metadados globais. Cada operação declara suas respostas aplicáveis sem a inclusão automática de respostas do advice global. O perfil `dev` habilita UI e especificação, e o Spring Security libera os GETs correspondentes de acordo com essas propriedades. [Acesso local ao Swagger](../../README.md#swagger-e-openapi)
 
 ## 10. Integrações externas
+
+A [ADR 0005](adr/0005-ativacao-conta.md) descreve a coordenação por usuário, o envio pelo Resend após commit e os limites públicos locais.
 
 Revise e introduza armazenamento de imagens, e-mail, notificações e doações conforme os requisitos. Isole detalhes de provedores onde o limite agregar valor. Considere timeouts, falhas, idempotência, retentativas, segurança, limpeza de recursos e custos.
 

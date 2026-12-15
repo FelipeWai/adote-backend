@@ -2,7 +2,7 @@
 
 ## 1. Escopo
 
-As [migrations Flyway](../../src/main/resources/db/migration/) V1–V5 definem o schema PostgreSQL para cadastro de ONGs, contas de responsáveis, tokens de ativação e recuperação e histórico de aceites. O [roadmap](../produto/roadmap.md) acompanha a implementação na aplicação.
+As [migrations Flyway](../../src/main/resources/db/migration/) V1–V6 definem o schema PostgreSQL para cadastro de ONGs, contas de responsáveis, tokens de ativação e recuperação e histórico de aceites. O [roadmap](../produto/roadmap.md) acompanha a implementação na aplicação.
 
 ## 2. Relacionamentos
 
@@ -124,7 +124,9 @@ Nas três tabelas acima, os valores padrão dos timestamps são aplicados na ins
 - `uq_tokens_usuario_finalidade` exige unicidade de `(usuario_id, finalidade)` inclusive para registros utilizados, expirados ou invalidados. A aplicação precisa definir como a reemissão atualiza ou substitui esse registro.
 - `ck_tokens_usuario_finalidade` aceita `ATIVACAO_CONTA` e `RECUPERACAO_SENHA`. As duas finalidades compartilham a mesma estrutura de armazenamento.
 - `ck_tokens_usuario_tentativas` exige `tentativas >= 0`. `ck_tokens_usuario_expiracao` exige `expira_em > gerado_em`.
-- A tabela reserva um campo para o hash. Geração, comparação, verificação de expiração no momento do uso, limite de tentativas e garantia de uso único dependem da implementação Java.
+- A [ativação](../modulos/cadastro-e-identidade/ativacao.md) guarda SHA-256 hexadecimal, verifica expiração e consome uma vez. O limite é por IP na aplicação. O campo `tentativas` não mede requisições HTTP.
+
+A [V6](../../src/main/resources/db/migration/V6__adicionar_unicidade_token_hash.sql) acrescenta `uq_tokens_usuario_token_hash` em `token_hash` para garantir busca inequívoca entre todas as finalidades. Antes de migrar uma base populada, confira se há duplicidades sem imprimir hashes.
 
 ### V5 — `aceites_usuario`
 

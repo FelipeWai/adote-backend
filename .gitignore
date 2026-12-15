@@ -70,6 +70,7 @@ id_ed25519
 *.orig
 *~
 /VALIDATION_REPORT*.md
+/relatorio-0004-*.txt
 
 ### Private project documentation ###
 /AGENTS.md

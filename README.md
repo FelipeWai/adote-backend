@@ -8,7 +8,7 @@ Consulte o [índice da documentação](docs/README.md) para navegar pelas refer�
 
 ## Estado do backend
 
-O backend já tem a modelagem de cadastro e autenticação em PostgreSQL, com cinco migrations Flyway e testes de integridade. O cadastro público de ONGs já está disponível em `POST /ongs` e persiste ONG, endereço, responsável e aceite da política de privacidade em uma transação. Autenticação definitiva e ativação de contas seguem no roteiro. [Contrato de cadastro](docs/modulos/cadastro-e-identidade/README.md) · [Demanda 0003](docs/demandas/0003-implementacao-cadastro/README.md)
+O backend já tem a modelagem de cadastro e autenticação em PostgreSQL, com seis migrations Flyway e testes de integridade. O cadastro público de ONGs já está disponível em `POST /ongs` e persiste ONG, endereço, responsável e aceite da política de privacidade junto com o hash do token. [Ativação e reenvio](docs/demandas/0004-ativacao-conta/README.md) estão implementados. O desenvolvedor validou a integração real com o Resend. Consulte as [proteções locais](docs/desenvolvimento/setup-local.md). A autenticação definitiva segue pendente. [Contrato de cadastro](docs/modulos/cadastro-e-identidade/README.md) · [Demanda 0003](docs/demandas/0003-implementacao-cadastro/README.md)
 
 A arquitetura adotada é um monólito modular em Spring Boot, organizado por domínio, com o fluxo típico Controller → Service → Repository. [Modelagem](docs/banco-de-dados/modelagem-cadastro.md) · [Roadmap](docs/produto/roadmap.md) · [Arquitetura](docs/arquitetura/arquitetura.md)
 
@@ -46,7 +46,7 @@ O [guia de testes](docs/desenvolvimento/testes.md) explica como executar casos i
 
 O produto existente inclui cadastro e login de organizações, gestão de animais com fotos, painel da organização, catálogo com filtros por estado, cidade e espécie, páginas públicas de organizações, doações via Pix com QR Code e gestão de pedidos de adoção.
 
-O legado usava Java 17 e integrações e componentes como WebSocket para notificações, Mailgun para e-mail, serviços AWS e Caffeine para cache. Esses itens descrevem o legado. A reconstrução prevê revisar a integração de imagens e os requisitos de notificação, e-mail e deploy durante as fases correspondentes. A escolha de provedores e a necessidade de cache permanecem sujeitas aos requisitos do novo backend. [Contexto do produto](docs/produto/visao.md) · [Auditoria do legado](docs/legado/auditoria.md)
+O legado usava Java 17 e integrações e componentes como WebSocket para notificações, Mailgun para e-mail, serviços AWS e Caffeine para cache. Esses itens descrevem o legado. A reconstrução prevê revisar a integração de imagens e os requisitos de notificação, e-mail e deploy durante as fases correspondentes. A ativação usa Resend, Apache HttpClient 5, Bucket4j e Caffeine. [Contexto do produto](docs/produto/visao.md) · [Auditoria do legado](docs/legado/auditoria.md)
 
 ## Como contribuir
 
